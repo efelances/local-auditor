@@ -166,13 +166,19 @@ describe('local-auditor CLI', () => {
     expect(sessionsRaw).not.toContain('ml-pipeline');
   });
 
-  it('5. runs parsers --json and lists all 4 registered parsers', async () => {
+  it('5. runs parsers --json and lists all 5 registered parsers', async () => {
     const { io, getStdout } = createCaptureIO();
     const exitCode = await runCli(['parsers', '--json'], io);
 
     expect(exitCode).toBe(0);
     const parsed = JSON.parse(getStdout()) as { parsers: ParserStatus[] };
-    expect(parsed.parsers.map((p) => p.id)).toEqual(['claude-code', 'codex', 'cursor', 'aider']);
+    expect(parsed.parsers.map((p) => p.id)).toEqual([
+      'claude-code',
+      'codex',
+      'cursor',
+      'aider',
+      'gemini-cli',
+    ]);
     for (const parser of parsed.parsers) {
       expect(parser.displayName.length).toBeGreaterThan(0);
       expect(Array.isArray(parser.defaultPaths)).toBe(true);

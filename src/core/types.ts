@@ -1,4 +1,10 @@
-export type AgentId = 'claude-code' | 'codex' | 'cursor' | 'aider' | (string & {});
+export type AgentId =
+  | 'claude-code'
+  | 'codex'
+  | 'cursor'
+  | 'aider'
+  | 'gemini-cli'
+  | (string & {});
 
 export type Accuracy = 'exact' | 'estimated';
 

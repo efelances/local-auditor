@@ -162,6 +162,7 @@ describe('local auditor HTTP server', () => {
       'codex',
       'cursor',
       'aider',
+      'gemini-cli',
     ]);
     const totalParserSessions = parsersPayload.parsers.reduce((sum, p) => sum + p.sessionsCount, 0);
     expect(totalParserSessions).toBe(9);

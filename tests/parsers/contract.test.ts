@@ -112,6 +112,10 @@ async function resolveGoldenSourcesForParser(
       seedCursorGoldenDb(dbPath);
       return [await sourceFor(dbPath, 'sqlite')];
     }
+    case 'gemini-cli':
+      return [
+        await sourceFor(path.join(FIXTURES_ROOT, 'gemini-cli', 'session-sample.jsonl'), 'file'),
+      ];
     case 'aider':
       return [
         await sourceFor(path.join(FIXTURES_ROOT, 'aider', '.aider.chat.history.md'), 'file'),
@@ -123,9 +127,9 @@ async function resolveGoldenSourcesForParser(
 }
 
 describe('Golden Parser Contract Test Suite', () => {
-  it('covers all 4 expected v1 built-in parsers', () => {
+  it('covers all 5 expected v1 built-in parsers', () => {
     const ids = getBuiltInParsers().map((p) => p.id);
-    expect(ids).toEqual(['claude-code', 'codex', 'cursor', 'aider']);
+    expect(ids).toEqual(['claude-code', 'codex', 'cursor', 'aider', 'gemini-cli']);
   });
 
   for (const parser of getBuiltInParsers()) {

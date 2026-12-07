@@ -49,7 +49,13 @@ export interface RescanResponse {
   warningsCount: number;
 }
 
-export const KNOWN_AGENTS: AgentId[] = ['claude-code', 'codex', 'cursor', 'aider'];
+export const KNOWN_AGENTS: AgentId[] = [
+  'claude-code',
+  'codex',
+  'cursor',
+  'aider',
+  'gemini-cli',
+];
 
 export const AGENT_META: Record<
   string,
@@ -78,6 +84,12 @@ export const AGENT_META: Record<
     color: '#a78bfa',
     badgeClass: 'bg-violet-500/15 text-violet-300 border-violet-500/30',
     dotClass: 'bg-violet-400',
+  },
+  'gemini-cli': {
+    label: 'Gemini CLI',
+    color: '#fb7185',
+    badgeClass: 'bg-rose-500/15 text-rose-300 border-rose-500/30',
+    dotClass: 'bg-rose-400',
   },
 };
 
