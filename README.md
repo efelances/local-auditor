@@ -6,7 +6,7 @@
 [![Node >= 22.5](https://img.shields.io/badge/node-%3E%3D22.5.0-brightgreen.svg)](https://nodejs.org)
 [![Zero Dependencies](https://img.shields.io/badge/dependencies-0-success.svg)](./package.json)
 
-> **100% offline AI coding agent cost, token, and waste auditor** for **Claude Code**, **OpenAI Codex CLI**, **Cursor**, and **Aider**.
+> **100% offline AI coding agent cost, token, and waste auditor** for **Claude Code**, **OpenAI Codex CLI**, **Cursor**, **Aider**, and **OpenCode**.
 
 Developers switch across multiple AI coding agents on the same repositories, and each agent logs transcripts, tool calls, and token usage in its own local format (JSONL files, SQLite databases, or markdown histories). **`local-auditor`** discovers those local logs on your machine, normalizes them into a unified schema, computes API-equivalent costs offline, detects expensive waste & loop patterns, and gives you both a scriptable CLI and a local-only (`127.0.0.1`) web dashboard.
 
@@ -38,7 +38,7 @@ node dist/cli/index.js ui --demo
 Audit your own local agent sessions:
 
 ```bash
-# Scan local Claude Code, Codex CLI, Cursor, and Aider logs
+# Scan local Claude Code, Codex CLI, Cursor, Aider, and OpenCode logs
 npx local-auditor
 
 # Detailed waste & loop audit report
@@ -71,7 +71,8 @@ npx local-auditor ui
 | **OpenAI Codex CLI** | `codex` | `~/.codex/sessions/**/rollout-*.jsonl` (`CODEX_HOME`) | `exact` (provider usage, deduplicated) | Supported (v1) |
 | **Cursor** | `cursor` | `Cursor/User/globalStorage/state.vscdb` (`node:sqlite`) | `exact` or `estimated` (falls back to `chars/4` when `tokenCount` is zeroed) | Supported (v1) |
 | **Aider** | `aider` | `.aider.chat.history.md` (preferred) / `.aider.analytics.jsonl` via `--scan-dir` & `cwd` | `exact` (inline token lines) or `estimated` (`chars/4`) | Supported (v1) |
-| **Gemini CLI / OpenCode / Windsurf / Copilot** | — | Community PRs welcome! See [CONTRIBUTING.md](./CONTRIBUTING.md) | — | Roadmap |
+| **OpenCode** | `opencode` | `storage/session/**/*.json` plus `storage/message` and `storage/part` (`XDG_DATA_HOME`, `~/Library/Application Support/opencode`, `%APPDATA%\\opencode`) | `exact` (provider usage) or `estimated` (`chars/4` when a message has no counts) | Supported (v1) |
+| **Gemini CLI / Windsurf / Copilot** | — | Community PRs welcome! See [CONTRIBUTING.md](./CONTRIBUTING.md) | — | Roadmap |
 
 ---
 

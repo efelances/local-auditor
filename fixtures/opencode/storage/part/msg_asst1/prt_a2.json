@@ -1,0 +1,14 @@
+{
+  "id": "prt_a2",
+  "messageID": "msg_asst1",
+  "type": "tool",
+  "callID": "call_1",
+  "tool": "read",
+  "state": {
+    "status": "completed",
+    "input": {
+      "filePath": "/Users/dev/workspace/demo-repo/src/index.ts"
+    },
+    "output": "export const ok = true;"
+  }
+}

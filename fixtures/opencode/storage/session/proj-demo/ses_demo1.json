@@ -1,0 +1,10 @@
+{
+  "id": "ses_demo1",
+  "projectID": "proj-demo",
+  "title": "Demo session",
+  "time": {
+    "created": 1764000000000,
+    "updated": 1764000004500
+  },
+  "active": false
+}

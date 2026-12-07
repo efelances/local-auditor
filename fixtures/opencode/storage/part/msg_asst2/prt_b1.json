@@ -1,0 +1,14 @@
+{
+  "id": "prt_b1",
+  "messageID": "msg_asst2",
+  "type": "tool",
+  "callID": "call_2",
+  "tool": "bash",
+  "state": {
+    "status": "error",
+    "input": {
+      "command": "npm test"
+    },
+    "error": "1 test failed"
+  }
+}

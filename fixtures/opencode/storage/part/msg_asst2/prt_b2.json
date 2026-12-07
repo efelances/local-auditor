@@ -1,0 +1,6 @@
+{
+  "id": "prt_b2",
+  "messageID": "msg_asst2",
+  "type": "text",
+  "text": "src/index.ts exports one constant and has no side effects."
+}

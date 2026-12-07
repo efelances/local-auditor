@@ -1,0 +1,6 @@
+{
+  "id": "prt_u1",
+  "messageID": "msg_user1",
+  "type": "text",
+  "text": "Inspect src/index.ts and summarize it"
+}

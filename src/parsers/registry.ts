@@ -12,6 +12,7 @@ import { aiderParser } from './aider.js';
 import { claudeCodeParser } from './claude-code.js';
 import { codexParser } from './codex.js';
 import { cursorParser } from './cursor.js';
+import { opencodeParser } from './opencode.js';
 import type { AgentParser, DiscoveredSource, ParseContext } from './types.js';
 
 export interface ScanOptions {
@@ -29,6 +30,7 @@ const BUILT_IN_PARSERS: AgentParser[] = [
   codexParser,
   cursorParser,
   aiderParser,
+  opencodeParser,
 ];
 
 export function getBuiltInParsers(): AgentParser[] {
